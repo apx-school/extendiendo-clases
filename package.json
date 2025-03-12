@@ -20,7 +20,13 @@
   "license": "ISC",
   "devDependencies": {
     "@ava/typescript": "^4.1.0",
-    "ava": "^6.0.1",
+    "@types/node": "^22.13.10",
+    "ava": "^6.2.0",
     "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "lodash": "^4.17.21",
+    "node-fetch": "^3.3.2"
   }
 }
