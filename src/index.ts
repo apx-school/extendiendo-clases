@@ -1,3 +1,6 @@
+import fs from "fs";
+import path from "path";
+import { orderBy, remove } from "lodash";
 class ListaDeCosas {
   name: string;
   cosas: any[] = [];
@@ -24,6 +27,38 @@ class Product {
   }
 }
 
-class ListaDeProductos extends ListaDeCosas {}
+class ListaDeProductos extends ListaDeCosas {
+  constructor(name: string) {
+    super(name);
+    const filePath = path.join(__dirname, "products.json");
+    const contenidoDelArchivo = fs.readFileSync(filePath).toString();
+    const productosDelArchivo = JSON.parse(contenidoDelArchivo);
+
+    productosDelArchivo.forEach((p) => {
+      this.addProduct(p);
+    });
+  }
+
+  addProduct(product: Product): void {
+    // Implementación del método addProduct
+    this.add(product);
+  }
+
+  getProduct(id: number): Product {
+    // Implementación del método getProduct
+    const cosas = this.getCosas();
+    return cosas.find((cosa) => cosa.id === id);
+  }
+
+  removeProduct(id: number): void {
+    // Implementación del método removeProduct
+    remove(this.cosas, (c) => c.id === id);
+  }
+
+  getSortedByPrice(order: "asc" | "desc"): Product[] {
+    // Implementación del método getSortedByPrice
+    return orderBy(this.cosas, ["price"], [order]);
+  }
+}
 
 export { ListaDeProductos, Product };
