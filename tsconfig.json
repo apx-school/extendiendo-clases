@@ -1,10 +1,11 @@
 {
   "compilerOptions": {
+    
     "target": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "module": "commonjs",
+    "module": "nodenext",
     "rootDir": "src",
     "outDir": "dist"
   },
