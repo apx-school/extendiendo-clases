@@ -24,6 +24,31 @@ class Product {
   }
 }
 
-class ListaDeProductos extends ListaDeCosas {}
+import products from "./products.json";
+
+class ListaDeProductos extends ListaDeCosas {
+  constructor(n: string) {
+    super(n);
+    this.cosas = products;
+  }
+  addProduct(product: Product): void {
+    super.add(product);
+  }
+  getProduct(id: number): Product | undefined {
+    return this.getCosas().find((product) => product.id === id);
+  }
+  removeProduct(id: number): void {
+    this.cosas = this.cosas.filter((product) => product.id !== id);
+  }
+  getTotal(): number {
+    return this.cosas.reduce((total, product) => total + product.price, 0);
+  }
+  getSortedByPrice(order: "asc" | "desc" = "asc") {
+    return this.cosas.slice().sort((a, b) => {
+      if (order === "asc") return a.price - b.price;
+      return b.price - a.price;
+    });
+  }
+}
 
 export { ListaDeProductos, Product };

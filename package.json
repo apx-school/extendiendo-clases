@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@types/lodash": "^4.17.17",
-    "lodash": "^4.17.21"
+    "lodash": "^4.17.21",
+    "node": "^24.12.0"
   }
 }
